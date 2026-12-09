@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Adi Fun Arcade — a collection of free, quick-to-play browser games.">
+  <title>Adi Fun Arcade — Play Something Fun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fluid-cursor" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Adi Fun Arcade home"><span class="brand-mark">A</span><span>ADI<span class="brand-light">FUN</span></span></a>
+      <nav><a href="#games">Games</a><a href="#about">About</a></nav>
+      <a class="top-cta" href="#games">Play now <span>↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> YOUR MINI ARCADE IS OPEN</div>
+          <h1>Little games.<br><span>Big fun.</span></h1>
+          <p>Take a break, challenge your brain, or beat your high score. Pick a game and jump right in.</p>
+          <a class="primary-btn" href="#games">Explore games <span>↓</span></a>
+          <div class="hero-note"><span class="note-icon">✦</span> Free to play · No sign-up · Works on mobile</div>
+        </div>
+        <div class="hero-art" aria-label="Arcade illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="float-shape shape-cross">✳</div><div class="float-shape shape-star">✦</div>
+          <div class="arcade-machine">
+            <div class="machine-top"><span>ADI FUN</span><i></i></div>
+            <div class="machine-screen"><div class="screen-glow"></div><span class="pixel-title">PLAY<br>MORE.</span><span class="screen-spark">✦</span></div>
+            <div class="machine-controls"><span class="joystick"></span><span class="machine-btn btn-a"></span><span class="machine-btn btn-b"></span></div>
+            <div class="machine-base"></div>
+          </div>
+          <div class="art-caption">INSERT FUN <span>✦</span></div>
+        </div>
+      </section>
+
+      <section class="games-section" id="games">
+        <div class="section-heading">
+          <div><div class="eyebrow">THE GAME ROOM</div><h2>Choose your <span>game.</span></h2></div>
+          <div class="game-count"><strong id="game-count">08</strong><span>GAMES<br>AVAILABLE</span></div>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="game-search" type="search" placeholder="Find a game..." autocomplete="off"></label>
+          <div class="filters" role="group" aria-label="Filter games">
+            <button class="filter active" data-filter="all">All games</button>
+            <button class="filter" data-filter="arcade">Arcade</button>
+            <button class="filter" data-filter="puzzle">Puzzle</button>
+            <button class="filter" data-filter="quick">Quick play</button>
+          </div>
+        </div>
+        <div class="game-grid" id="game-grid">
+          <button class="game-card card-purple" data-game="pong" data-category="arcade" data-name="Pong">
+            <span class="card-top"><span class="game-tag">ARCADE</span><span class="card-arrow">↗</span></span>
+            <span class="game-art pong-art"><i class="pong-paddle left"></i><i class="pong-ball"></i><i class="pong-paddle right"></i><i class="pong-line"></i></span>
+            <span class="card-info"><span><strong>Pong</strong><small>Classic table tennis</small></span><span class="play-icon">▶</span></span>
+          </button>
+          <button class="game-card card-green" data-game="snake" data-category="arcade" data-name="Snake">
+            <span class="card-top"><span class="game-tag">ARCADE</span><span class="card-arrow">↗</span></span>
+            <span class="game-art snake-art"><span class="snake-body">▰ ▰ ▰</span><span class="snake-food">✦</span></span>
+            <span class="card-info"><span><strong>Snake</strong><small>Eat, grow, don't crash</small></span><span class="play-icon">▶</span></span>
+          </button>
+          <button class="game-card card-orange" data-game="tictactoe" data-category="quick" data-name="Tic Tac Toe">
+            <span class="card-top"><span class="game-tag">QUICK PLAY</span><span class="card-arrow">↗</span></span>
+            <span class="game-art ttt-art"><span>×</span><span>○</span><span>×</span><span>○</span><span>×</span><span>○</span><span>×</span><span>○</span><span>×</span></span>
+            <span class="card-info"><span><strong>Tic Tac Toe</strong><small>Challenge a friend</small></span><span class="play-icon">▶</span></span>
+          </button>
+          <button class="game-card card-blue" data-game="2048" data-category="puzzle" data-name="2048">
+            <span class="card-top"><span class="game-tag">PUZZLE</span><span class="card-arrow">↗</span></span>
+            <span class="game-art tiles-art"><i>2</i><i>4</i><i>8</i><i>16</i></span>
+            <span class="card-info"><span><strong>2048</strong><small>Merge tiles to win</small></span><span class="play-icon">▶</span></span>
+          </button>
+          <button class="game-card card-pink" data-game="memory" data-category="puzzle" data-name="Memory Match">
+            <span class="card-top"><span class="game-tag">PUZZLE</span><span class="card-arrow">↗</span></span>
+            <span class="game-art memory-art"><i>✦</i><i>?</i><i>♥</i><i>?</i></span>
+            <span class="card-info"><span><strong>Memory Match</strong><small>Find matching pairs</small></span><span class="play-icon">▶</span></span>
+          </button>
+          <button class="game-card card-red" data-game="breakout" data-category="arcade" data-name="Brick Breaker">
+            <span class="card-top"><span class="game-tag">ARCADE</span><span class="card-arrow">↗</span></span>
+            <span class="game-art bricks-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="brick-ball"></span></span>
+            <span class="card-info"><span><strong>Brick Breaker</strong><small>Clear the wall</small></span><span class="play-icon">▶</span></span>
+          </button>
+          <button class="game-card card-yellow" data-game="rps" data-category="quick" data-name="Rock Paper Scissors">
+            <span class="card-top"><span class="game-tag">QUICK PLAY</span><span class="card-arrow">↗</span></span>
+            <span class="game-art rps-art"><span>✊</span><span>✋</span><span>✌</span></span>
+            <span class="card-info"><span><strong>Rock Paper Scissors</strong><small>Can you beat the CPU?</small></span><span class="play-icon">▶</span></span>
+          </button>
+          <button class="game-card card-cyan" data-game="reaction" data-category="quick" data-name="Reaction Test">
+            <span class="card-top"><span class="game-tag">QUICK PLAY</span><span class="card-arrow">↗</span></span>
+            <span class="game-art reaction-art"><span>⚡</span><small>READY?</small></span>
+            <span class="card-info"><span><strong>Reaction Test</strong><small>Test your speed</small></span><span class="play-icon">▶</span></span>
+          </button>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>No games found. Try another search.</div>
+      </section>
+      <section class="bottom-banner" id="about"><div class="banner-star">✳</div><div><span class="eyebrow">A SMALL BREAK GOES A LONG WAY</span><h2>Ready, player one?</h2><p>Pick a game. Make a high score. Have a good time.</p></div><a class="primary-btn" href="#games">Let's play <span>↗</span></a></section>
+    </main>
+    <footer><a class="brand" href="#"><span class="brand-mark">A</span><span>ADI<span class="brand-light">FUN</span></span></a><span>Made for fun. Built for everyone.</span><span>© <span id="year"></span> ADI FUN ARCADE</span></footer>
+  </div>
+
+  <div class="game-modal" id="game-modal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header"><div><span class="eyebrow">NOW PLAYING</span><h2 id="modal-title">Game</h2></div><button class="close-btn" id="close-game" aria-label="Close game">×</button></div>
+      <div class="game-status" id="game-status" aria-live="polite">Let's play!</div>
+      <div class="game-stage" id="game-stage"></div>
+      <div class="modal-footer"><span id="game-help">Have fun!</span><button class="secondary-btn" id="restart-game">↻ Restart</button></div>
+    </div>
+  </div>
+  <script src="games.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
